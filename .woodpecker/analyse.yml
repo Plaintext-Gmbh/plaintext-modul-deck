@@ -1,0 +1,34 @@
+# Wochenanalyse: SonarQube + OWASP-CVE-Scan (Karte 2808). Die Logik steht EINMAL in plaintext-scripts
+# (quality/modul-analyse.sh); diese Datei ist nur die Verdrahtung, in allen Modul-Repos gleich.
+# Nur cron/manual, nie in PR-Läufen (CI-Last). Voraussetzungen je Repo in Woodpecker:
+#   - Cron «wochenanalyse» (gestaffelt, Liste in Karte 2808), Zweig master
+#   - trusted.volumes = true (NVD-Bestand der app-Wochenanalyse, nur lesend eingehängt)
+#   - Secret sonar_token kommt aus der Organisation (Analyse-Token, nur cron/manual)
+# Läuft auf dem Mac-Agenten: dort liegt das Volume github-runners_odc-cache.
+labels:
+  standort: mac
+
+when:
+  - event: cron
+    cron: wochenanalyse
+  - event: manual
+
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      partial: false
+      depth: 0
+
+steps:
+  analyse:
+    image: maven:3.10-eclipse-temurin-25
+    volumes:
+      - github-runners_odc-cache:/root/.cache/owasp-dc-data:ro
+    environment:
+      SONAR_TOKEN:
+        from_secret: sonar_token
+      MAVEN_OPTS: "-Xmx2g -XX:MaxMetaspaceSize=512m"
+    commands:
+      - git clone -q --depth 1 https://github.com/Plaintext-Gmbh/plaintext-scripts.git /tmp/plaintext-scripts
+      - bash /tmp/plaintext-scripts/quality/modul-analyse.sh .
