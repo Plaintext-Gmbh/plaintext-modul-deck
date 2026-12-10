@@ -7,9 +7,9 @@
     <!-- Karte 2162: eigenes Plaintext-Modul (Muster plaintext-modul-notizen, Karte 2096). Parent = root-v2,
          alle root-Teile "provided": die Anwendung, in die das Modul kommt, bringt sie mit. -->
     <parent>
-        <groupId>ch.plaintext.v2</groupId>
+        <groupId>ch.plaintext</groupId>
         <artifactId>plaintext-root-parent</artifactId>
-        <version>3.31.0</version>
+        <version>3.152.0</version>
         <relativePath/>
     </parent>
 
@@ -30,12 +30,12 @@
 
     <properties>
         <!-- gleich der Parent-Version, sonst setzt der root-Parent sie auf project.version -->
-        <plaintext-root.version>3.31.0</plaintext-root.version>
+        <plaintext-root.version>3.152.0</plaintext-root.version>
     </properties>
 
     <dependencies>
         <dependency>
-            <groupId>ch.plaintext.v2</groupId>
+            <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <version>${plaintext-root.version}</version>
             <scope>provided</scope>
