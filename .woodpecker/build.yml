@@ -8,4 +8,5 @@ steps:
     image: maven:3.10-eclipse-temurin-25
     commands:
       - mvn -B -Dmaven.build.cache.enabled=false clean verify
+      - bash ci/traeger-lader-test.sh
       - bash -n ci/release.sh && bash -n traeger
