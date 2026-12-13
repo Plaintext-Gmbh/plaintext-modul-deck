@@ -79,17 +79,17 @@
     </build>
 
     <repositories>
-        <!-- plaintext-root-v2 und dieses Modul liegen im Plaintext-Maven-Repo auf GitHub Packages. -->
+        <!-- Karte 2855: Reposilite (LAN) wie die übrigen Modul-Repos; der Lader holt nur von dort. -->
         <repository>
-            <id>plaintext</id>
-            <url>https://maven.pkg.github.com/Plaintext-Gmbh/plaintext-mvn</url>
+            <id>plaintext-nas</id>
+            <url>https://maven.plaintext.ch/releases</url>
         </repository>
     </repositories>
 
     <distributionManagement>
         <repository>
-            <id>plaintext</id>
-            <url>https://maven.pkg.github.com/Plaintext-Gmbh/plaintext-mvn</url>
+            <id>plaintext-nas</id>
+            <url>https://maven.plaintext.ch/releases</url>
         </repository>
     </distributionManagement>
 </project>

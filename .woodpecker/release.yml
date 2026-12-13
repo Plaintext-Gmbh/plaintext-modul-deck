@@ -1,4 +1,4 @@
-# Release per Git-Tag X.Y.Z nach GitHub Packages (plaintext-mvn), Karte 2162.
+# Release per Git-Tag X.Y.Z nach Reposilite (Karte 2162; Karte 2855: statt GitHub Packages).
 # Der Tag IST die Version; gepusht hat ihn, wer taggt. Die POM-Version wird nur im
 # Arbeitsbaum gesetzt, nie committet (main bleibt auf X.Y.Z-SNAPSHOT).
 when:
@@ -8,8 +8,8 @@ steps:
   release:
     image: maven:3.10-eclipse-temurin-25
     environment:
-      # server-id `plaintext` (GitHub Packages, distributionManagement im pom).
-      MVN_DEPLOY_TOKEN:
-        from_secret: mvn_deploy_token
+      # Server-Id plaintext-nas (Reposilite, distributionManagement im pom), nur für das Ereignis tag.
+      MAVEN_NAS_TOKEN:
+        from_secret: maven_nas_token
     commands:
       - ci/release.sh

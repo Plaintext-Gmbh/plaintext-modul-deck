@@ -25,11 +25,11 @@ Offen, MPL-2.0.
    </dependency>
    ```
 
-2. **Fertig.** Das Modul meldet sich selbst (`DeckAutoConfiguration`,
-   `META-INF/spring/…AutoConfiguration.imports`): Menü «Deck» (Board, `deck.html`) und «Deck – Chat» (`deckchat.html`),
-   eine Dashboard-Kachel und der Modul-Descriptor `deck`. Die Tabellen legt Flyway an
+2. **Fertig.** Die Hülle findet das Modul per Komponenten-Scan unter `ch.plaintext` (wie alle Module; der Lader
+   lehnt Jars mit `AutoConfiguration.imports` ab, Karte 2855): Menü «Deck» (Board, `deck.html`) und «Deck – Chat»
+   (`deckchat.html`), eine Dashboard-Kachel und der Modul-Descriptor `deck`. Die Tabellen legt Flyway an
    (`db/migration`, Präfix `deck_`). Entities und Repositories liegen unter `ch.plaintext.deck`;
-   die Anwendung muss `ch.plaintext` per `@EntityScan`/`@EnableJpaRepositories` abdecken (plaintext-app tut das).
+   die Anwendung muss `ch.plaintext` per `@ComponentScan`, `@EntityScan` und `@EnableJpaRepositories` abdecken (plaintext-app tut das).
 
 3. **MCP:** Die Werkzeuge erscheinen nur, wenn die Anwendung den Spring-AI-MCP-Server mitbringt
    (`@ConditionalOnClass`). Lesen verlangt `SCOPE_READ`, Schreiben `SCOPE_WRITE`.
@@ -58,4 +58,5 @@ mvn verify
 ```
 
 Der Parent ist `plaintext-root-parent`; alle root-Teile sind `provided`. Release per Git-Tag
-`X.Y.Z` (Woodpecker, `ci/release.sh`) nach GitHub Packages `Plaintext-Gmbh/plaintext-mvn`.
+`X.Y.Z` (Woodpecker, `ci/release.sh`) nach Reposilite (`maven.plaintext.ch/releases`), nachts durch den Nachtbau.
+Änderungen laufen ohne PR über `dev-push` (plaintext-devops, Karte 2724/2855): Bau, Tests, `./traeger`, SNAPSHOT-Upload, Push auf main.
